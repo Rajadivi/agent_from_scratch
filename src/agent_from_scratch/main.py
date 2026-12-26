@@ -1,5 +1,5 @@
-from llm_client import ask_llm_with_tools
-from tools import TOOLS_info_for_llm
+from .llm_client import ask_llm_with_tools
+from .tools import TOOLS_info_for_llm
 
 
 def main():

@@ -8,8 +8,8 @@ from uuid import uuid4
 from openai import OpenAI
 from openai.types.chat import ChatCompletion, ChatCompletionToolUnionParam
 
-from config import settings
-from tools import AVAILABLE_TOOLS
+from .config import settings
+from .tools import AVAILABLE_TOOLS
 
 LOGGER = logging.getLogger("openai.trace")
 
@@ -109,7 +109,7 @@ def ask_llm(userPrompt: str) -> str:
     if content is None:
         raise ValueError("OpenAI returned an empty response")
 
-    print(response.model)  # shows which model answered
+    print(f"Model returned: {response.model}")
     return content
 
 
@@ -132,6 +132,8 @@ def ask_llm_with_tools(
             "tools": tools if tools is not None else [],
         }
         response: ChatCompletion = client.chat.completions.create(**request_params)
+
+        print(f"Model returned: {response.model}")  # shows which model answered
 
         message = response.choices[0].message
 
