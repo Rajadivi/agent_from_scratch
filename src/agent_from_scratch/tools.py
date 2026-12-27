@@ -8,8 +8,8 @@ from openai.types.chat import ChatCompletionToolUnionParam
 def get_current_time(timezone: str) -> str:
     try:
         tz = ZoneInfo(timezone)
-    except ZoneInfoNotFoundError:
-        raise ValueError(f"Invalid timezone: {timezone}")
+    except ZoneInfoNotFoundError as err:
+        raise ValueError(f"Invalid timezone: {timezone}") from err
     return datetime.now(tz).strftime("%Y-%m-%d %H:%M:%S")
 
 
