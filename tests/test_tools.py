@@ -10,7 +10,7 @@ from agent_from_scratch.tools import calculate, get_current_time
 @pytest.mark.parametrize(
     "expression, a, b, expected",
     [
-        ("add", 2, 3, 6),
+        ("add", 2, 3, 5),
         ("subtract", 10, 4, 6),
         ("multiply", 3, 4, 12),
         ("divide", 10, 2, 5),
