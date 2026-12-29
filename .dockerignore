@@ -1,0 +1,35 @@
+# Secrets and environment variables
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Python virtual environment
+.venv/
+
+# Python-generated files
+**/__pycache__/
+**/*.py[cod]
+**/*.egg-info/
+
+# Build artifacts
+build/
+dist/
+wheels/
+
+# Testing and linting
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+tests/
+
+# Version control
+.git/
+.github/
+.gitignore
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
