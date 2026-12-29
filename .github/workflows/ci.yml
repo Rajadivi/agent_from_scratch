@@ -38,3 +38,9 @@ jobs:
 
       - name: Run unit tests
         run: uv run pytest -v
+
+      - name: Build Docker image
+        run: docker build -t agent-from-scratch:ci .
+
+      - name: Run container smoke tests
+        run: ./scripts/smoke-test.sh agent-from-scratch:ci
